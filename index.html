@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirigiendo...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <p>Redirigiendo a la asistencia...</p>
+  <script>
+    // Parametros que vienen del QR
+    const params = new URLSearchParams(window.location.search);
+    const materia = params.get('materia');
+    const token = params.get('token');
+
+    // Tu URL de Apps Script (deploy actual, producción)
+    const baseUrl = "https://script.google.com/macros/s/AKfycby2ruZ1IymzcvLmF_Q_qc73cUkIVnmd1WBr9LLvXccLZ-BZA-WbXoKkwY7zlKMrreO4/exec";
+
+    // Redirigir
+    window.location.href = `${baseUrl}?materia=${encodeURIComponent(materia)}&token=${encodeURIComponent(token)}`;
+  </script>
+</body>
+</html>
